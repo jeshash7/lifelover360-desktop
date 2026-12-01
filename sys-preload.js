@@ -1,4 +1,4 @@
 'use strict';
-// tells the system it runs inside the computer app: the download marks and the work-app tiles step aside (they are tabs here)
-const { contextBridge } = require('electron');
-contextBridge.exposeInMainWorld('LL360_SHELL', true);
+// inside the computer app: the system hides its download marks, and its work-app tiles open Odoo, Jisr and mail in this same window
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('LL360_SHELL', { open: url => ipcRenderer.send('open', String(url || '')) });

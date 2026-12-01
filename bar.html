@@ -3,50 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
-<title>لايف لافر 360</title>
+<title>لايف لافر</title>
 <style>
-  :root { --teal: #12756f; --deep: #0b5158; --sand: #f6f3ec; --gold: #e8d396; }
+  :root { --teal: #12756f; --deep: #0b5158; --gold: #e8d396; --sand: #f6f3ec; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 52px; overflow: hidden; font-family: -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif; user-select: none; }
-  body { background: linear-gradient(100deg, var(--deep), var(--teal)); color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 14px; -webkit-app-region: drag; }
-  body.mac { padding-left: 84px; }
-  .brand { display: flex; align-items: center; gap: 8px; flex: none; }
-  .brand img { height: 22px; }
-  .brand b { color: var(--gold); font-size: 15px; letter-spacing: .5px; }
-  nav { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.12); -webkit-app-region: no-drag; }
-  nav button { border: 0; border-radius: 999px; padding: 7px 16px; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif; user-select: none; }
+  /* over the website: only an empty strip for the Mac window buttons, in the site's sand colour */
+  body { background: var(--sand); -webkit-app-region: drag; }
+  body.app { background: linear-gradient(100deg, var(--deep), var(--teal)); color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+  body.mac.app { padding-left: 84px; }
+  .ui { display: none; }
+  body.app .ui { display: flex; }
+  .home { -webkit-app-region: no-drag; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 6px 14px 6px 10px; background: rgba(255,255,255,.14); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .home img { height: 18px; }
+  .home:hover { background: rgba(255,255,255,.22); }
+  nav { gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.1); -webkit-app-region: no-drag; }
+  nav button { border: 0; border-radius: 999px; padding: 6px 14px; background: transparent; color: #fff; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
   nav button:hover { background: rgba(255,255,255,.12); }
-  nav button[aria-selected="true"] { background: #fff; color: var(--deep); }
-  nav button:focus-visible, .tool:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  nav button[aria-current="page"] { background: #fff; color: var(--deep); }
   .grow { flex: 1; }
-  .tool { -webkit-app-region: no-drag; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; display: grid; place-items: center; }
+  .tool { -webkit-app-region: no-drag; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; place-items: center; }
+  body.app .tool { display: grid; }
   .tool:disabled { opacity: .35; cursor: default; }
-  .tool svg { width: 18px; height: 18px; }
+  .tool svg { width: 17px; height: 17px; }
+  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .spin svg { animation: r 1s linear infinite; }
   @keyframes r { to { transform: rotate(-360deg); } }
 </style>
 </head>
 <body>
-  <div class="brand"><img src="logo-white.png" alt="لايف لافر"><b>360</b></div>
-  <nav id="tabs" role="tablist" aria-label="التبويبات"></nav>
+  <button class="home ui" id="home" type="button" title="الرجوع إلى لايف لافر"><img src="logo-white.png" alt=""><span>الرجوع إلى لايف لافر</span></button>
+  <nav class="ui" id="apps" aria-label="تطبيقات العمل"></nav>
   <div class="grow"></div>
-  <button class="tool" id="home" type="button" title="الصفحة الأولى" aria-label="الصفحة الأولى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
-  <button class="tool" id="back" type="button" title="رجوع" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button class="tool" id="reload" type="button" title="إعادة تحميل" aria-label="إعادة تحميل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+  <button class="tool" id="back" type="button" title="رجوع" aria-label="رجوع" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="tool" id="reload" type="button" title="إعادة تحميل" aria-label="إعادة تحميل" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
 <script>
-  const nav = document.getElementById('tabs'), back = document.getElementById('back'), reload = document.getElementById('reload');
-  window.ll.tabs().then(({ tabs, mac }) => {
+  const nav = document.getElementById('apps'), back = document.getElementById('back'), reload = document.getElementById('reload');
+  window.ll.apps().then(({ apps, mac }) => {
     if (mac) document.body.classList.add('mac');
-    tabs.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.id = t.id; b.textContent = t.title; b.onclick = () => window.ll.select(t.id); nav.appendChild(b); });
-    paint({ active: 'sys', canBack: false, loading: true });
+    apps.forEach(a => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = a.id; b.textContent = a.title; b.onclick = () => window.ll.app(a.id); nav.appendChild(b); });
   });
   function paint(s) {
-    nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.id === s.active)));
+    document.body.classList.toggle('app', !!s.current);
+    [back, reload].forEach(b => b.style.display = '');
+    nav.querySelectorAll('button').forEach(b => { if (b.dataset.id === s.current) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     back.disabled = !s.canBack; reload.classList.toggle('spin', !!s.loading);
   }
   window.ll.onState(paint);
+  document.getElementById('home').onclick = () => window.ll.site();
   back.onclick = () => window.ll.back();
-  document.getElementById('home').onclick = () => window.ll.home();
   reload.onclick = () => window.ll.reload();
 </script>
 </body>
