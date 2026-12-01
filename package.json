@@ -1,0 +1,45 @@
+{
+  "name": "lifelover360",
+  "productName": "Life Lover 360",
+  "version": "1.0.0",
+  "description": "لايف لافر 360 — النظام الداخلي مع العمليات والموارد البشرية والبريد في نافذة واحدة",
+  "main": "main.js",
+  "author": "Life Lover",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.mylifelover.ll360",
+    "productName": "Life Lover 360",
+    "directories": { "output": "dist", "buildResources": "." },
+    "files": ["main.js", "sys-preload.js", "bar-preload.js", "bar.html", "logo-white.png", "icon.png"],
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "icon": "icon.png",
+      "category": "public.app-category.business",
+      "identity": "-",
+      "artifactName": "LifeLover360-mac.${ext}"
+    },
+    "dmg": { "title": "Life Lover 360" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "icon.ico",
+      "artifactName": "LifeLover360-windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "لايف لافر 360",
+      "createDesktopShortcut": true,
+      "runAfterFinish": true
+    }
+  }
+}
