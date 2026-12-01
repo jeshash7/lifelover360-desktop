@@ -92,7 +92,7 @@ function menu() {
 
 function create() {
   session.fromPartition(PARTITION).setUserAgent(chromeUA());
-  win = new BrowserWindow({ width: 1360, height: 860, minWidth: 900, minHeight: 600, title: 'لايف لافر', backgroundColor: '#f6f3ec',
+  win = new BrowserWindow({ width: 1360, height: 860, minWidth: 900, minHeight: 600, title: 'LIFE LOVER | لايف لافر', backgroundColor: '#f6f3ec',
     icon: path.join(__dirname, 'icon.png'), titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default' });
   bar = new WebContentsView({ webPreferences: { preload: path.join(__dirname, 'bar-preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false } });
   bar.webContents.loadFile(path.join(__dirname, 'bar.html'));

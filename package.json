@@ -1,6 +1,6 @@
 {
   "name": "lifelover360",
-  "productName": "Life Lover",
+  "productName": "LIFE LOVER",
   "version": "2.0.0",
   "description": "لايف لافر 360 — النظام الداخلي مع العمليات والموارد البشرية والبريد في نافذة واحدة",
   "main": "main.js",
@@ -18,7 +18,7 @@
   },
   "build": {
     "appId": "com.mylifelover.ll360",
-    "productName": "Life Lover",
+    "productName": "LIFE LOVER",
     "directories": { "output": "dist", "buildResources": "." },
     "files": ["main.js", "sys-preload.js", "bar-preload.js", "bar.html", "logo-white.png", "icon.png"],
     "mac": {
@@ -28,7 +28,7 @@
       "identity": "-",
       "artifactName": "LifeLover360-mac.${ext}"
     },
-    "dmg": { "title": "Life Lover" },
+    "dmg": { "title": "LIFE LOVER" },
     "win": {
       "target": [{ "target": "nsis", "arch": ["x64"] }],
       "icon": "icon.ico",
@@ -37,7 +37,7 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "shortcutName": "لايف لافر",
+      "shortcutName": "LIFE LOVER",
       "createDesktopShortcut": true,
       "runAfterFinish": true
     }
