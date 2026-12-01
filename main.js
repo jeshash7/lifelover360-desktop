@@ -1,12 +1,12 @@
 'use strict';
 /* لايف لافر 360 — تطبيق الكمبيوتر
-   نافذة واحدة بأربعة تبويبات: النظام، العمليات (أودو)، الموارد البشرية (جسر)، البريد.
+   نافذة واحدة بأربعة تبويبات: الموقع الرسمي (ومنه منصة الشركة)، العمليات (أودو)، الموارد البشرية (جسر)، البريد.
    كل تبويب يفتح الصفحة الحقيقية، والدخول محفوظ بين التشغيلات. */
 const { app, BrowserWindow, WebContentsView, ipcMain, shell, Menu, session } = require('electron');
 const path = require('path');
 
 const TABS = [
-  { id: 'sys', title: 'لايف لافر 360', url: 'https://mylifelover.com/platform/', hosts: ['mylifelover.com', 'www.mylifelover.com'] },
+  { id: 'sys', title: 'لايف لافر', url: 'https://mylifelover.com/', hosts: ['mylifelover.com', 'www.mylifelover.com'] },   // the official website first; «منصة الشركة» opens the system in this same tab
   { id: 'odoo', title: 'العمليات', url: 'https://oud-lover.odoo.com/web', hosts: ['oud-lover.odoo.com'] },
   { id: 'jisr', title: 'الموارد البشرية', url: 'https://oudlover.jisr.net/', hosts: ['oudlover.jisr.net'] },
   { id: 'mail', title: 'البريد', url: 'https://mail.google.com/', hosts: ['mail.google.com'] }
@@ -97,7 +97,9 @@ function create() {
   win.webContents.on('did-finish-load', sendState);
 }
 
-ipcMain.on('select', (e, id) => select(id));
+// pressing the tab you are already on takes it back to its first page (e.g. from the company platform back to the official website)
+ipcMain.on('select', (e, id) => { if (id === active) { const t = TABS.find(x => x.id === id); if (t && views[id] && views[id].webContents.getURL().split('#')[0] !== t.url) views[id].webContents.loadURL(t.url); return; } select(id); });
+ipcMain.on('home', () => { const t = TABS.find(x => x.id === active); if (t && views[active]) views[active].webContents.loadURL(t.url); });
 ipcMain.on('back', () => { const v = views[active]; if (v && v.webContents.navigationHistory.canGoBack()) v.webContents.navigationHistory.goBack(); });
 ipcMain.on('reload', () => views[active] && views[active].webContents.reload());
 ipcMain.handle('tabs', () => ({ tabs: TABS.map(t => ({ id: t.id, title: t.title })), mac: process.platform === 'darwin' }));

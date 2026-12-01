@@ -30,6 +30,7 @@
   <div class="brand"><img src="logo-white.png" alt="لايف لافر"><b>360</b></div>
   <nav id="tabs" role="tablist" aria-label="التبويبات"></nav>
   <div class="grow"></div>
+  <button class="tool" id="home" type="button" title="الصفحة الأولى" aria-label="الصفحة الأولى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
   <button class="tool" id="back" type="button" title="رجوع" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   <button class="tool" id="reload" type="button" title="إعادة تحميل" aria-label="إعادة تحميل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
 <script>
@@ -45,6 +46,7 @@
   }
   window.ll.onState(paint);
   back.onclick = () => window.ll.back();
+  document.getElementById('home').onclick = () => window.ll.home();
   reload.onclick = () => window.ll.reload();
 </script>
 </body>
